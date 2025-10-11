@@ -1,11 +1,5 @@
 import type { Metadata } from 'next';
-import { League_Spartan } from 'next/font/google';
 import './globals.css';
-
-const leagueSpartan = League_Spartan({
-  variable: '--font-league-spartan',
-  subsets: ['latin'],
-});
 
 export const metadata: Metadata = {
   title: 'Room Homepage',
@@ -20,9 +14,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en'>
-      <body className={`${leagueSpartan.variable} antialiased`}>
-        {children}
-      </body>
+      <head>
+        <link rel='preconnect' href='https://fonts.googleapis.com' />
+        <link
+          rel='preconnect'
+          href='https://fonts.gstatic.com'
+          crossOrigin=''
+        />
+        <link
+          href='https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap'
+          rel='stylesheet'
+        />
+      </head>
+      <body className='font-sans antialiased'>{children}</body>
     </html>
   );
 }

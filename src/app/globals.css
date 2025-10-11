@@ -1,6 +1,32 @@
 @import 'tailwindcss';
 
 @theme {
+  /* space */
+  --spacing-13.5: 3.375rem;
+  --spacing-27.5: 6.875rem;
+  --spacing-39.75: 9.938rem;
+  --spacing-48.75: 12.188rem;
+  --spacing-66.5: 16.625rem;
+  --spacing-75: 18.75rem;
+  --spacing-77.75: 19.438rem;
+  --spacing-81.75: 20.438rem;
+  --spacing-87.5: 21.875rem;
+  --spacing-94: 23.5rem;
+  --spacing-100: 25rem;
+  --spacing-105: 26.25rem;
+  --spacing-106.5: 26.625rem;
+  --spacing-110: 27.5rem;
+  --spacing-116: 29rem;
+  --spacing-121: 30.25rem;
+  --spacing-133.5: 33.375rem;
+  --spacing-145: 36.25rem;
+  --spacing-150: 37.5rem;
+  --spacing-160: 40rem;
+  --spacing-189.25: 47.313rem;
+  --spacing-192: 48rem;
+  --spacing-212: 53rem;
+  --spacing-360: 90rem;
+
   /* colors */
   --color-white: #ffffff;
   --color-black: #000000;
@@ -43,5 +69,135 @@
 }
 
 body {
-  font-family: 'league-spartan', sans-serif;
+  font-family: 'League Spartan', sans-serif;
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+  99% {
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: visible;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.5s ease forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-in forwards;
+  animation-fill-mode: forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-in forwards;
+  opacity: 0;
+}
+
+.animate-fade-out {
+  animation: fade-out 0.5s ease-out forwards;
+  opacity: 1;
+}
+
+.animate-slide-right {
+  animation: slide-in-right 0.5s ease-in;
+}
+
+.animate-slide-left {
+  animation: slide-in-left 0.5s ease-in;
+}
+
+.hero-image-animate {
+  animation: fade-in 0.5s ease-in;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in-down {
+  animation: fade-in-down 0.6s ease-out;
 }
